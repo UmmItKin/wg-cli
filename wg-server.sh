@@ -108,7 +108,11 @@ main() {
 
     while [[ $# -gt 0 ]]; do
         case "$1" in
-            --ip-wg) target_ip="${2:-}"; shift 2 ;;
+            --ip-wg)
+                if [[ $# -lt 2 ]]; then usage; fi
+                target_ip="$2"
+                shift 2
+                ;;
             *) usage ;;
         esac
     done
